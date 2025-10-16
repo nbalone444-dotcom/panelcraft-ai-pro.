@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanelCraft AI Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --accent:#ff4d6d; --accent2:#6a0dad; 
+  --text:#1a1a2e; --muted:#555; --glass: rgba(255,255,255,0.6);
+  --btn-grad: linear-gradient(90deg,var(--accent),var(--accent2));
+}
+body, *{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Neue',cursive;}
+body{background:var(--bg);color:var(--text);display:flex;justify-content:center;padding:10px;}
+.app{width:100%;max-width:1300px;display:grid;grid-template-columns:350px 1fr;gap:12px;min-height:95vh;}
+@media(max-width:900px){.app{grid-template-columns:1fr;}}
+#flash{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);display:flex;justify-content:center;align-items:center;font-size:48px;color:var(--accent);z-index:1000;animation:fadeOut 2s forwards;font-weight:700;}
+@keyframes fadeOut{0%{opacity:1;}100%{opacity:0;display:none;}}
+
+.sidebar{background:var(--card);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.logo{text-align:center;font-size:28px;color:var(--accent);font-weight:700;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:6px;animation:slideIn 1s ease;}
+.logo img{width:40px;height:40px;}
+label{font-size:14px;color:var(--muted);margin-bottom:4px;display:block;}
+input, select, textarea{width:100%;padding:10px;border-radius:10px;border:none;outline:none;margin-bottom:8px;background:var(--glass);color:var(--text);transition:all 0.3s;}
+input:focus, select:focus, textarea:focus{box-shadow:0 0 6px var(--accent);}
+button{padding:12px;border:none;border-radius:10px;cursor:pointer;font-weight:700;color:#fff;background:var(--btn-grad);transition:transform 0.15s, box-shadow 0.3s;}
+button:hover{box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+button:active{transform:translateY(2px);}
+.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+.login-options{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.login-options img{width:24px;vertical-align:middle;margin-right:6px;}
+.login-options button{display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.3s;}
+.login-options button:hover{background:var(--glass);}
+.studio{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.toolbar{display:flex;justify-content:space-between;align-items:center;}
+.pages{display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:70vh;}
+.page{border-radius:12px;background:var(--glass);padding:12px;}
+.panel{background:rgba(255,255,255,0.2);border-radius:10px;padding:8px;margin-bottom:8px;cursor:pointer;transition:transform 0.2s, background 0.3s;}
+.panel:hover{transform:scale(1.02);background:rgba(255,255,255,0.3);}
+.panel-title{font-weight:700;}
+.panel-bubble{font-size:13px;color:var(--muted);}
+.panel-image{width:100%;border-radius:8px;margin-top:6px;}
+.theme-modern{--bg:#f0f0f5; --card:#ffffff; --accent:#ff4d6d; --accent2:#6a0dad;}
+.theme-classic{--bg:#fef7e2; --card:#fff7f0; --accent:#ff6600; --accent2:#cc3300;}
+.theme-noir{--bg:#1a1a1a; --card:#333; --accent:#e74c3c; --accent2:#c0392b; --text:#eee; --muted:#aaa;}
+.theme-superhero{--bg:#e0f7fa; --card:#ffffff; --accent:#00bcd4; --accent2:#4caf50;}
+.theme-manga{--bg:#fff; --card:#f5f5f5; --accent:#ff4081; --accent2:#3f51b5;}
+@keyframes slideIn{0%{opacity:0; transform:translateY(-20px);}100%{opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div id="flash"><img src="https://img.icons8.com/emoji/96/000000/sparkles.png" alt="sparkle"/> PanelCraft AI Pro</div>
+<div class="app theme-modern">
+
+<aside class="sidebar">
+  <div class="logo"><img src="https://img.icons8.com/emoji/48/000000/comic-book-emoji.png" alt="logo"/> PanelCraft Pro</div>
+
+  <div class="login-options">
+    <button onclick="alert('Login with Google')"><img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg">Google</button>
+    <button onclick="alert('Login with Facebook')"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png">Facebook</button>
+    <button onclick="alert('Login with Email')">Email</button>
+  </div>
+
+  <label>Story Instructions</label>
+  <textarea id="story" placeholder="Describe your comic story..."></textarea>
+
+  <label>Characters (comma separated)</label>
+  <input id="characters" placeholder="Alice, Bob">
+
+  <label>Style</label>
+  <select id="style">
+    <option value="cartoon">Cartoon</option>
+    <option value="anime">Anime</option>
+    <option value="superhero">Superhero</option>
+    <option value="noir">Noir</option>
+  </select>
+
+  <label>Theme</label>
+  <select id="theme">
+    <option value="theme-modern">Modern</option>
+    <option value="theme-classic">Classic</option>
+    <option value="theme-noir">Noir</option>
+    <option value="theme-superhero">Superhero</option>
+    <option value="theme-manga">Manga</option>
+  </select>
+
+  <label>Number of Pages (0-50)</label>
+  <input id="pages" type="number" min="0" max="50" value="1">
+
+  <label>Panels per Page (1-50)</label>
+  <input id="panels" type="number" min="1" max="50" value="4">
+
+  <button id="generate">Generate AI Comic</button>
+  <button id="suggest" class="btn-ghost">AI Suggestions</button>
+  <button id="export">Export JSON</button>
+</aside>
+
+<main class="studio">
+  <div class="toolbar">
+    <div>Preview</div>
+    <div id="status">Ready</div>
+  </div>
+  <div class="pages" id="pagesWrapper"></div>
+</main>
+
+</div>
+
+<script>
+setTimeout(()=>document.getElementById('flash').style.display='none',2000);
+
+const $=id=>document.getElementById(id);
+const storyInput=$('story'), charsInput=$('characters'), styleInput=$('style'), themeInput=$('theme'),
+      pagesInput=$('pages'), panelsInput=$('panels'), generateBtn=$('generate'),
+      suggestBtn=$('suggest'), exportBtn=$('export'), pagesWrapper=$('pagesWrapper'),
+      status=$('status');
+
+let state={story:'', characters:[], style:'cartoon', theme:'theme-modern', pages:1, panels:4, pagesData:[]};
+function uid(){return 'id_'+Math.random().toString(36).substr(2,9);}
+function makeEmptyPage(count){return Array.from({length:count},(_,i)=>({id:uid(), title:'Panel '+(i+1), bubble:'', image:''}))}
+
+// Theme
+themeInput.onchange=()=>document.querySelector('.app').className='app '+themeInput.value;
+
+// Pages input dynamic (0-50)
+pagesInput.on
